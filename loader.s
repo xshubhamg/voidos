@@ -11,15 +11,21 @@ dd MAGIC_NUMBER
 dd FLAGS
 dd CHECKSUM
 
-loader:
-    mov eax, 0xCAFEBABE
+extern kmain
 
-    mov word [0xB8000], 0x0F56
-    mov word [0xB8002], 0x0F6F
-    mov word [0xB8004], 0x0F69
-    mov word [0xB8006], 0x0F64
-    mov word [0xB8008], 0x0F4F
-    mov word [0xB800A], 0x0F53
+loader:
+    mov esp, stack_top
+
+    call kmain
 
 .loop:
     jmp .loop
+
+
+section .bss
+align 16
+
+stack:
+    resb 16384
+
+stack_top:
